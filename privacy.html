@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Information about local data handling, third-party services, Google OAuth and deleting or revoking access.">
+  <title>Privacy policy | yt-shorts-bot</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18252c;
+      --muted: #50616a;
+      --accent: #1d6a62;
+      --accent-dark: #17534d;
+      --line: #d8e1dc;
+      --paper: #fff;
+      --background: #f4f7f3;
+      --soft: #e9f2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--accent-dark); text-underline-offset: .2em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid #ad761b; outline-offset: 4px; }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      padding: 8px 16px;
+      background: var(--paper);
+      z-index: 2;
+    }
+    .skip:focus { top: 8px; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 19px; }
+    .brand { color: var(--ink); text-decoration: none; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
+    nav a[aria-current="page"] { color: var(--accent-dark); text-decoration: underline; }
+    main { padding-block: 64px 80px; }
+    h1, h2, h3 { line-height: 1.17; letter-spacing: -.035em; margin: 0; }
+    h1 { font-size: clamp(2.4rem, 5.8vw, 4.5rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { font-size: 1.12rem; }
+    p { margin: 12px 0 0; }
+    .intro { font-size: clamp(1.08rem, 2vw, 1.25rem); color: var(--muted); max-width: 66ch; }
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding-block: 10px 48px; }
+    .hero-panel {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 24px;
+      box-shadow: 0 12px 40px #18252c08;
+    }
+    .hero-panel h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .flow { display: grid; list-style: none; margin: 0; padding: 0; }
+    .flow li { padding: 13px 0 13px 22px; position: relative; border-top: 1px solid var(--line); }
+    .flow li::before { content: ""; position: absolute; top: 22px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .flow strong { display: block; font-size: .97rem; }
+    .flow span { color: var(--muted); font-size: .91rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border-radius: 8px; color: white; background: var(--accent-dark); text-decoration: none; font-weight: 650; }
+    .button:hover { background: var(--ink); color: white; }
+    .section { padding-top: 32px; margin-top: 20px; border-top: 1px solid var(--line); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 23px; }
+    .card p { color: var(--muted); font-size: .97rem; }
+    .callout { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 20px 24px; margin-top: 24px; }
+    .callout h2 { font-size: 1.25rem; }
+    .policy { max-width: 780px; margin-inline: auto; }
+    .policy h1 { font-size: clamp(2.4rem, 5.7vw, 3.8rem); }
+    .updated { margin-top: 5px; color: var(--muted); font-size: .95rem; }
+    .policy-content { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 44px); margin-top: 30px; }
+    .policy-content section + section { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 28px; }
+    .policy-content h2 { font-size: 1.42rem; }
+    .policy-content ul, .policy-content ol { padding-left: 1.35rem; margin-block: 12px 0; }
+    .policy-content li + li { margin-top: 9px; }
+    code { background: var(--soft); padding: .12em .3em; border-radius: 4px; font-size: .88em; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); background: var(--paper); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 24px; }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { flex-wrap: wrap; gap: 10px 20px; }
+      main { padding-block: 36px 48px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-bottom: 24px; }
+      .cards { grid-template-columns: 1fr; }
+      .hero-panel { border-radius: 16px; padding: 20px; }
+    }
+    @media (max-width: 400px) {
+      nav { gap: 8px 16px; }
+      .actions { align-items: flex-start; flex-direction: column; }
+      .policy-content { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">yt-shorts-bot</a>
+      <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="privacy.html" aria-current="page">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <article class="policy">
+      <h1>Privacy policy</h1>
+      <p class="updated">Effective 26 December 2026</p>
+      <p class="intro">This policy describes how yt-shorts-bot, an independently operated local automation project maintained by the owner of this informational repository, handles information.</p>
+      <div class="policy-content">
+        <section>
+          <h2>1. Scope of the application</h2>
+          <p>The Python application creates educational short videos and uses YouTube API Services to upload generated media when the operator runs the upload command. This website is informational and has no login, upload form or application backend.</p>
+          <p>Use of Google's services is also governed by the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+        </section>
+        <section>
+          <h2>2. Information processed</h2>
+          <ul>
+            <li><strong>Content inputs and outputs.</strong> Topics supplied by the operator, generated scripts, image prompts, illustrations, narration, captions, timing information, descriptions, titles, hashtags and finished videos.</li>
+            <li><strong>Google OAuth credentials.</strong> The desktop authorization process obtains an access token, refresh token where available, authorization scope and related credential metadata. The tool saves these locally to make authorized upload requests and refresh access when needed. Google handles sign-in and consent in the browser. The application does not request or store the operator's Google password.</li>
+            <li><strong>YouTube API data.</strong> The upload request contains the video, title, description, tags, language, category, audience declaration and selected visibility. The application reads the response video ID and stores it with the requested visibility and derived video and Studio links in a local upload receipt.</li>
+            <li><strong>Configuration and diagnostics.</strong> The operator supplies service credentials and settings locally. Setup checks may retrieve service status, model lists or Telegram bot account information and may send a sample search to the optional Pixabay service. Console messages may include service errors and upload links.</li>
+          </ul>
+          <p>The current YouTube integration requests <code>https://www.googleapis.com/auth/youtube.upload</code> to upload videos on behalf of the authorizing user. It does not request profile, email, viewing history, subscriber, analytics or unrelated Google account access.</p>
+        </section>
+        <section>
+          <h2>3. How information is used and shared</h2>
+          <p>Information is processed to generate scripts and media, check generated illustrations, prepare upload metadata, authenticate upload requests, upload videos, report the results and diagnose errors. Google account authorization is used for the connected YouTube upload feature.</p>
+          <ul>
+            <li><strong>Google OAuth and YouTube Data API.</strong> Google receives authorization and token-refresh requests and the video and metadata necessary to create the upload. The channel and its audience can access the uploaded video according to the visibility setting and YouTube's rules.</li>
+            <li><strong>Google Gemini and Groq.</strong> When configured, these services receive topic and script-generation prompts. Gemini may also receive generated images and their intended subjects for quality checks.</li>
+            <li><strong>Cloudflare Workers AI.</strong> Receives illustration-generation prompts and returns generated images.</li>
+            <li><strong>Microsoft Edge text-to-speech.</strong> When selected, receives narration text, voice settings and speech requests. The alternative Kokoro voice engine runs locally after its model files are available.</li>
+            <li><strong>Optional service diagnostics.</strong> Telegram and Pixabay may receive requests when the operator runs the separate setup check. They are not part of the current video upload process.</li>
+          </ul>
+          <p>Service credentials authenticate the applicable requests. The content-generation code does not forward YouTube OAuth tokens, upload receipts or other YouTube API response data to AI or speech providers. These providers have their own service and privacy practices. Avoid supplying private or unnecessary personal information in topics, prompts and media.</p>
+          <p>The app has no implementation for selling Google user data, advertising, tracking users, training AI models on Google-authorized data or transferring Google-authorized data to unrelated parties. Its use of Google API information is limited to the disclosed upload functionality, subject to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including applicable Limited Use requirements.</p>
+        </section>
+        <section>
+          <h2>4. Local storage, retention and protection</h2>
+          <p>OAuth credentials, service configuration and client settings are kept in local project files. Generated assets, temporary files and the upload receipt are stored in the local output directory. The current code does not use a central account database, and its configuration excludes credential files and outputs from version control. It does not implement application-level encryption of these files.</p>
+          <p>The operator is responsible for restricting access to the device, files and backups and for keeping credentials out of public repositories, messages and logs. Retain authorization only while access is needed, and keep generated project files only as long as needed for the operator's purposes.</p>
+          <p>The tool currently overwrites certain output files when new runs are made but has no scheduled retention or automatic data-deletion process. The operator must manually remove or refresh locally stored YouTube API response data within 30 days, and remove data earlier when access ends or deletion is requested. External providers and YouTube retain data under their own policies and applicable requirements.</p>
+        </section>
+        <section>
+          <h2 id="delete-data">5. Revoke access and delete data</h2>
+          <ol>
+            <li>Open <a href="https://security.google.com/settings/security/permissions">Google Account security permissions</a>, select the application and remove its access. This revokes its authorization with Google.</li>
+            <li>Stop running any upload commands. Delete the locally stored OAuth credential file and the local upload receipt, together with relevant copies and logs containing YouTube API data. Delete any additional generated assets or local configuration you no longer want to keep.</li>
+            <li>For assistance or a deletion request, use the contact method below. Because the tool runs on the operator's machine, local files can be removed directly by the person who controls that machine.</li>
+            <li>To remove an uploaded video from YouTube itself, use <a href="https://studio.youtube.com/">YouTube Studio</a>. Revoking access or deleting a local file does not delete videos already stored by YouTube.</li>
+          </ol>
+          <p>There is currently no in-app revoke button, automatic removal after revocation or remote deletion service. Local authorized data should be removed promptly after withdrawing access or requesting deletion. Requests to remove any app-held user data should be handled as soon as possible and within seven days; data associated with a revoked Google authorization must be removed as required by YouTube's developer policies.</p>
+        </section>
+        <section>
+          <h2>6. Website visits</h2>
+          <p>These informational pages are served by GitHub Pages and contain no app-operated analytics, advertising, cookies, tracking scripts or third-party content embeds. GitHub may process technical information such as IP addresses and request information to provide and protect its hosting service. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>.</p>
+        </section>
+        <section>
+          <h2>7. Policy changes and contact</h2>
+          <p>The policy may be updated as the implementation changes. If the application begins using Google user data for a new purpose, the operator must be informed and asked for appropriate consent before that new use.</p>
+          <p><a href="https://github.com/nik-G-54/yt-shorts-bot-info/issues">Contact the project maintainer on GitHub</a>. The issue tracker is public. For a private privacy or deletion request, ask the maintainer for a private contact method without including personal information, video identifiers or credentials in your issue.</p>
+          <p>See also our <a href="terms.html">terms of service</a> and <a href="index.html">application overview</a>.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>yt-shorts-bot · Independent educational video automation project</p>
+      <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="privacy.html" aria-current="page">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

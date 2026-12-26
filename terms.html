@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Terms of use for the educational video automation application.">
+  <title>Terms of service | yt-shorts-bot</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18252c;
+      --muted: #50616a;
+      --accent: #1d6a62;
+      --accent-dark: #17534d;
+      --line: #d8e1dc;
+      --paper: #fff;
+      --background: #f4f7f3;
+      --soft: #e9f2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--accent-dark); text-underline-offset: .2em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid #ad761b; outline-offset: 4px; }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      padding: 8px 16px;
+      background: var(--paper);
+      z-index: 2;
+    }
+    .skip:focus { top: 8px; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 19px; }
+    .brand { color: var(--ink); text-decoration: none; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
+    nav a[aria-current="page"] { color: var(--accent-dark); text-decoration: underline; }
+    main { padding-block: 64px 80px; }
+    h1, h2, h3 { line-height: 1.17; letter-spacing: -.035em; margin: 0; }
+    h1 { font-size: clamp(2.4rem, 5.8vw, 4.5rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { font-size: 1.12rem; }
+    p { margin: 12px 0 0; }
+    .intro { font-size: clamp(1.08rem, 2vw, 1.25rem); color: var(--muted); max-width: 66ch; }
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding-block: 10px 48px; }
+    .hero-panel {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 24px;
+      box-shadow: 0 12px 40px #18252c08;
+    }
+    .hero-panel h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .flow { display: grid; list-style: none; margin: 0; padding: 0; }
+    .flow li { padding: 13px 0 13px 22px; position: relative; border-top: 1px solid var(--line); }
+    .flow li::before { content: ""; position: absolute; top: 22px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .flow strong { display: block; font-size: .97rem; }
+    .flow span { color: var(--muted); font-size: .91rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border-radius: 8px; color: white; background: var(--accent-dark); text-decoration: none; font-weight: 650; }
+    .button:hover { background: var(--ink); color: white; }
+    .section { padding-top: 32px; margin-top: 20px; border-top: 1px solid var(--line); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 23px; }
+    .card p { color: var(--muted); font-size: .97rem; }
+    .callout { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 20px 24px; margin-top: 24px; }
+    .callout h2 { font-size: 1.25rem; }
+    .policy { max-width: 780px; margin-inline: auto; }
+    .policy h1 { font-size: clamp(2.4rem, 5.7vw, 3.8rem); }
+    .updated { margin-top: 5px; color: var(--muted); font-size: .95rem; }
+    .policy-content { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 44px); margin-top: 30px; }
+    .policy-content section + section { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 28px; }
+    .policy-content h2 { font-size: 1.42rem; }
+    .policy-content ul, .policy-content ol { padding-left: 1.35rem; margin-block: 12px 0; }
+    .policy-content li + li { margin-top: 9px; }
+    code { background: var(--soft); padding: .12em .3em; border-radius: 4px; font-size: .88em; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); background: var(--paper); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 24px; }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { flex-wrap: wrap; gap: 10px 20px; }
+      main { padding-block: 36px 48px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-bottom: 24px; }
+      .cards { grid-template-columns: 1fr; }
+      .hero-panel { border-radius: 16px; padding: 20px; }
+    }
+    @media (max-width: 400px) {
+      nav { gap: 8px 16px; }
+      .actions { align-items: flex-start; flex-direction: column; }
+      .policy-content { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">yt-shorts-bot</a>
+      <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html" aria-current="page">Terms of service</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <article class="policy">
+      <h1>Terms of service</h1>
+      <p class="updated">Effective 26 December 2026</p>
+      <p class="intro">These terms describe use of yt-shorts-bot, an independent, locally operated educational video automation tool.</p>
+      <div class="policy-content">
+        <section>
+          <h2>1. Acceptance and third-party terms</h2>
+          <p>By using the application, you agree to these terms, the <a href="privacy.html">privacy policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Use of connected services is also subject to their applicable terms. This project uses YouTube API Services and is independently maintained without affiliation with or endorsement by Google or YouTube.</p>
+        </section>
+        <section>
+          <h2>2. Application functionality</h2>
+          <p>The tool provides separate commands for educational script generation, narration, illustration generation, video assembly and authorized uploads. Its output and available features depend on local configuration, installed dependencies and external service availability. The operator decides which commands to run.</p>
+        </section>
+        <section>
+          <h2>3. Account authorization and uploads</h2>
+          <p>Use the upload command only with a Google account and YouTube channel that you are authorized to manage. You grant permission through Google's OAuth consent screen. Before starting an upload, check the intended channel, video, metadata, audience declaration and visibility. The upload command defaults to private visibility and supports other visibility settings when explicitly configured.</p>
+          <p>Manage or withdraw your Google permissions through <a href="https://myaccount.google.com/connections">Google Account connections</a>. You remain responsible for the security of your local credentials and for managing the uploaded videos in YouTube Studio.</p>
+        </section>
+        <section>
+          <h2>4. Content and acceptable use</h2>
+          <p>Only provide inputs and upload content you are entitled to use. Review generated narration, factual claims, images, captions, licensing and metadata before publishing. Use the tool in accordance with applicable law, the <a href="https://www.youtube.com/howyoutubeworks/policies/community-guidelines/">YouTube Community Guidelines</a>, and the terms of the generation services.</p>
+          <p>Do not use the application for spam, deception, unauthorized uploads, copyright infringement, account abuse, impersonation or attempts to circumvent API restrictions. Educational content can contain errors and should not be relied on as professional financial, medical or legal advice.</p>
+        </section>
+        <section>
+          <h2>5. Availability and generated results</h2>
+          <p>The application is provided as available. External services may change, limit access, return errors or become unavailable. AI-generated content can be incomplete or inaccurate. The tool does not guarantee uninterrupted operation, acceptance or removal of a video, audience reach, revenue or monetization eligibility. Review outputs and maintain backups of files you need.</p>
+          <p>Any limitations in these terms apply only to the extent permitted by applicable law.</p>
+        </section>
+        <section>
+          <h2>6. Ending use and privacy</h2>
+          <p>You may stop using the local tool at any time, revoke its authorization and remove locally stored app data. Instructions for revocation, data deletion and contacting the maintainer are available in the <a href="privacy.html#delete-data">privacy policy</a>.</p>
+        </section>
+        <section>
+          <h2>7. Updates and contact</h2>
+          <p>These terms may change as the project develops. Review the current terms before use.</p>
+          <p><a href="https://github.com/nik-G-54/yt-shorts-bot-info/issues">Contact the project maintainer on GitHub</a>. The issue tracker is public. For a private privacy or deletion request, ask the maintainer for a private contact method without including personal information, video identifiers or credentials in your issue.</p>
+          <p>Return to the <a href="index.html">application overview</a>.</p>
+        </section>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>yt-shorts-bot · Independent educational video automation project</p>
+      <nav aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html" aria-current="page">Terms of service</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

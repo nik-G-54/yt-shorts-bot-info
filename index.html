@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An overview of the local educational video workflow, Google OAuth authorization and YouTube uploads.">
+  <title>Educational short video automation | yt-shorts-bot</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18252c;
+      --muted: #50616a;
+      --accent: #1d6a62;
+      --accent-dark: #17534d;
+      --line: #d8e1dc;
+      --paper: #fff;
+      --background: #f4f7f3;
+      --soft: #e9f2ec;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+    }
+    a { color: var(--accent-dark); text-underline-offset: .2em; }
+    a:hover { color: var(--ink); }
+    a:focus-visible { outline: 3px solid #ad761b; outline-offset: 4px; }
+    .skip {
+      position: absolute;
+      left: 16px;
+      top: -60px;
+      padding: 8px 16px;
+      background: var(--paper);
+      z-index: 2;
+    }
+    .skip:focus { top: 8px; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 19px; }
+    .brand { color: var(--ink); text-decoration: none; font-size: 1.12rem; font-weight: 750; letter-spacing: -.035em; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 600; }
+    nav a[aria-current="page"] { color: var(--accent-dark); text-decoration: underline; }
+    main { padding-block: 64px 80px; }
+    h1, h2, h3 { line-height: 1.17; letter-spacing: -.035em; margin: 0; }
+    h1 { font-size: clamp(2.4rem, 5.8vw, 4.5rem); }
+    h2 { font-size: clamp(1.45rem, 3vw, 2rem); }
+    h3 { font-size: 1.12rem; }
+    p { margin: 12px 0 0; }
+    .intro { font-size: clamp(1.08rem, 2vw, 1.25rem); color: var(--muted); max-width: 66ch; }
+    .hero { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; padding-block: 10px 48px; }
+    .hero-panel {
+      padding: 28px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 24px;
+      box-shadow: 0 12px 40px #18252c08;
+    }
+    .hero-panel h2 { font-size: 1.35rem; margin-bottom: 16px; }
+    .flow { display: grid; list-style: none; margin: 0; padding: 0; }
+    .flow li { padding: 13px 0 13px 22px; position: relative; border-top: 1px solid var(--line); }
+    .flow li::before { content: ""; position: absolute; top: 22px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .flow strong { display: block; font-size: .97rem; }
+    .flow span { color: var(--muted); font-size: .91rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 26px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border-radius: 8px; color: white; background: var(--accent-dark); text-decoration: none; font-weight: 650; }
+    .button:hover { background: var(--ink); color: white; }
+    .section { padding-top: 32px; margin-top: 20px; border-top: 1px solid var(--line); }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 22px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 23px; }
+    .card p { color: var(--muted); font-size: .97rem; }
+    .callout { background: var(--soft); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; padding: 20px 24px; margin-top: 24px; }
+    .callout h2 { font-size: 1.25rem; }
+    .policy { max-width: 780px; margin-inline: auto; }
+    .policy h1 { font-size: clamp(2.4rem, 5.7vw, 3.8rem); }
+    .updated { margin-top: 5px; color: var(--muted); font-size: .95rem; }
+    .policy-content { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px, 4vw, 44px); margin-top: 30px; }
+    .policy-content section + section { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 28px; }
+    .policy-content h2 { font-size: 1.42rem; }
+    .policy-content ul, .policy-content ol { padding-left: 1.35rem; margin-block: 12px 0; }
+    .policy-content li + li { margin-top: 9px; }
+    code { background: var(--soft); padding: .12em .3em; border-radius: 4px; font-size: .88em; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--line); background: var(--paper); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 24px; }
+    .footer-inner p { margin: 0; color: var(--muted); font-size: .86rem; }
+    @media (max-width: 760px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { flex-wrap: wrap; gap: 10px 20px; }
+      main { padding-block: 36px 48px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; padding-bottom: 24px; }
+      .cards { grid-template-columns: 1fr; }
+      .hero-panel { border-radius: 16px; padding: 20px; }
+    }
+    @media (max-width: 400px) {
+      nav { gap: 8px 16px; }
+      .actions { align-items: flex-start; flex-direction: column; }
+      .policy-content { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap topbar">
+      <a class="brand" href="index.html">yt-shorts-bot</a>
+      <nav aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="home-title">
+      <div>
+        <h1 id="home-title">Create educational short videos from a topic.</h1>
+        <p class="intro">yt-shorts-bot is a locally run Python automation tool that helps creators produce Hindi and Hinglish educational YouTube Shorts about concepts in technology, finance and everyday life.</p>
+        <p class="intro">The tool generates scripts, narration, illustrations and captions, assembles vertical videos, and can upload a finished video to the operator's authorized YouTube channel.</p>
+        <div class="actions">
+          <a class="button" href="privacy.html">Read the privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <h2>How the tool works</h2>
+        <ol class="flow">
+          <li><strong>Choose a topic</strong><span>Read a pending topic or accept a topic supplied by the operator.</span></li>
+          <li><strong>Generate the script</strong><span>Create short scenes, narration and suggested video metadata.</span></li>
+          <li><strong>Produce media</strong><span>Synthesize speech, generate illustrations and compose captions.</span></li>
+          <li><strong>Render the Short</strong><span>Assemble a vertical 1080 × 1920 MP4 using FFmpeg.</span></li>
+          <li><strong>Upload with permission</strong><span>Run the separate upload command using Google OAuth authorization.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="control-title">
+      <h2 id="control-title">Authorization and control</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Google OAuth</h3>
+          <p>The operator signs in through Google and grants the YouTube upload permission. OAuth credentials are stored in the local project so authorized uploads can be made later.</p>
+        </article>
+        <article class="card">
+          <h3>Upload visibility</h3>
+          <p>The upload command defaults to private and supports unlisted or public visibility when configured. Review the video, description, intended channel and visibility before running it.</p>
+        </article>
+        <article class="card">
+          <h3>Data and access</h3>
+          <p>Generation inputs may be processed by AI and speech providers. The operator controls local files and can withdraw the app's Google access in <a href="https://myaccount.google.com/connections">Google Account connections</a>.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="review-title">
+      <h2 id="review-title">Review before sharing</h2>
+      <p>Generated educational content can contain errors or unsuitable illustrations. Review factual claims, narration, copyright permissions and YouTube requirements before uploading a video. The tool does not guarantee accuracy, publication or eligibility for monetization.</p>
+      <aside class="callout">
+        <h2>Privacy and support</h2>
+        <p>This site provides information about the local project. To learn what is processed, how to delete local data and how to revoke authorization, see our <a href="privacy.html">privacy policy</a>.</p>
+        <p><a href="https://github.com/nik-G-54/yt-shorts-bot-info/issues">Contact the project maintainer on GitHub</a>. The issue tracker is public. For a private privacy or deletion request, ask the maintainer for a private contact method without including personal information, video identifiers or credentials in your issue.</p>
+      </aside>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-inner">
+      <p>yt-shorts-bot · Independent educational video automation project</p>
+      <nav aria-label="Footer navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms of service</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
